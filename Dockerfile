@@ -1,15 +1,20 @@
-FROM node:20
+FROM node:20-bullseye
 
 RUN apt-get update && apt-get install -y \
     g++ \
-    python3 \
+    gcc \
     make \
+    python3 \
+    python3-pip \
+    build-essential \
+    nodejs-dev \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
 COPY package*.json ./
-RUN npm install
+
+RUN npm install --ignore-scripts
 
 COPY . .
 
